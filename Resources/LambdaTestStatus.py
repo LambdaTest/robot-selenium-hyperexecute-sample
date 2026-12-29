@@ -18,7 +18,7 @@ def lambdatest_options(browser, version, platform, visual, network, console):
     classes = {
         "chrome": webdriver.ChromeOptions,
         "firefox": webdriver.FirefoxOptions,
-        "microsoftedge": webdriver.EdgeOptions,
+        "edge": webdriver.EdgeOptions,
     }
     options = classes[browser.lower()]()
     options.browser_version = version
