@@ -11,3 +11,22 @@ def report_lambdatest_status(name, status):
     # Update test name
     lambda_status_script = 'lambda-name={}'.format(name)
     selenium.execute_javascript(lambda_status_script)
+
+def lambdatest_options(browser, version, platform, visual, network, console):
+    from selenium import webdriver
+
+    classes = {
+        "chrome": webdriver.ChromeOptions,
+        "firefox": webdriver.FirefoxOptions,
+        "microsoftedge": webdriver.EdgeOptions,
+    }
+    options = classes[browser.lower()]()
+    options.browser_version = version
+    options.platform_name = platform
+    options.set_capability("LT:Options", {
+        "name": "RobotFramework LambdaTest",
+        "visual": visual == "true",
+        "network": network == "true",
+        "console": console == "true",
+    })
+    return options

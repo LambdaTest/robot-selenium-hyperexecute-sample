@@ -4,16 +4,13 @@ Library  LambdaTestStatus.py
 
 *** Variables ***
 
-@{_tmp}
-    ...  browserName: ${browserName},
-    ...  platform: ${platform},
-    ...  version: ${version},
-    ...  visual: ${visual},
-    ...  network: ${network},
-    ...  console: ${console},
-    ...  name: RobotFramework LambdaTest
-
-${CAPABILITIES}     ${EMPTY.join(${_tmp})}
+# Defaults for runs that pass no --variable; the Makefile targets override them
+${browserName}      Chrome
+${platform}         %{TARGET_OS=Windows 10}
+${version}          latest
+${visual}           true
+${network}          true
+${console}          true
 ${REMOTE_URL}       https://%{LT_USERNAME}:%{LT_ACCESS_KEY}@hub.lambdatest.com/wd/hub
 ${TIMEOUT}          3000
 
@@ -21,15 +18,21 @@ ${TIMEOUT}          3000
 
 Open test browser
     [Timeout]   ${TIMEOUT}
-    Open browser  https://lambdatest.github.io/sample-todo-app/
+    ${options}=    Lambdatest Options    ${browserName}    ${version}    ${platform}
+    ...    ${visual}    ${network}    ${console}
+    Open browser  https://www.testmuai.com/selenium-playground/todo-app/  browser=${browserName}
     ...  remote_url=${REMOTE_URL}
-    ...  desired_capabilities=${CAPABILITIES}
+    ...  options=${options}
+    Set Selenium Implicit Wait    10 seconds
 
 Open test browser for Selenium Playground
     [Timeout]   ${TIMEOUT}
-    Open browser  https://www.lambdatest.com/selenium-playground/
+    ${options}=    Lambdatest Options    ${browserName}    ${version}    ${platform}
+    ...    ${visual}    ${network}    ${console}
+    Open browser  https://www.testmuai.com/selenium-playground/  browser=${browserName}
     ...  remote_url=${REMOTE_URL}
-    ...  desired_capabilities=${CAPABILITIES}    
+    ...  options=${options}
+    Set Selenium Implicit Wait    10 seconds    
 
 Close test browser
     Run keyword if  '${REMOTE_URL}' != ''
