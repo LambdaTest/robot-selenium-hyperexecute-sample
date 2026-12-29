@@ -3,9 +3,10 @@ name = "robot-parallel-tests"
 version = "0.1.0"
 description = ""
 authors = ["Himanshu Jagdish Sheth <himanshu.sheth@gmail.com>"]
+package-mode = false
 
 [tool.poetry.dependencies]
-python = "^3.7.9"
+python = "^3.9"
 flake8 = "^4.0.1"
 autopep8 = "^1.6.0"
 
