@@ -14,10 +14,10 @@ Example of connecting to Lambdatest via Robot Framework
 	Page should contain element  name:li1
 	Page should contain element  name:li2
 
-	Click button  name:li1	
-	Click button  name:li2	
+	Click element  name:li1	
+	Click element  name:li2	
 		
 	Input text  id:sampletodotext  Yey Let's add it to list
 	Click button  id:addbutton
-	${response}    Get Text    xpath=/html/body/div/div/div/ul/li[6]/span
+	${response}    Get Text    xpath=//input[@name='li6']/following-sibling::span
 	Should Be Equal As Strings    ${response}    Yey Let's add it to list
