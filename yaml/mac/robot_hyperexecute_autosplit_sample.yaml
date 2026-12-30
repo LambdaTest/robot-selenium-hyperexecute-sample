@@ -14,21 +14,23 @@ concurrency: 2
 
 env:
 #  PAT: ${{ .secrets.testKey }}
- TARGET_OS: MacOS Catalina
+ TARGET_OS: macOS Sonoma
 
 # Dependency caching for Windows
-cacheKey: '{{ checksum "requirements.txt" }}'
+cacheKey: 'mac-{{ checksum "requirements.txt" }}'
 cacheDirectories:
   - pip_cache
   - poetry_cache
+runtime:
+  language: python
+  version: "3.11"
+
 pre:
   # Robot Framework and Robot Selenium Library need to be installed globally
   # Rest of the packages can be installed in venv
   - pip3 install -r requirements.txt --cache-dir pip_cache
   - poetry config virtualenvs.path poetry_cache
   - poetry install
-post:
-  - cat yaml/mac/robot_hyperexecute_autosplit_sample.yaml
 
 mergeArtifacts: true
 

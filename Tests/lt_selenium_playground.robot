@@ -11,10 +11,12 @@ Test Teardown  Common.Close test browser
 
 Demonstration of Robot framework on Selenium Playground
 	[Timeout]   ${TIMEOUT}
-	Page should contain element  xpath://a[.='Input Form Submit']
+	Wait Until Page Contains Element  xpath://a[.='Input Form Submit']  timeout=30s
 
 	Click link  xpath=//a[.='Input Form Submit']
-	Page should contain element  name:name
+	Wait Until Page Contains Element  name:name  timeout=30s
+	# The page is server-rendered: wait until React has attached the submit handler
+	Wait For Condition  const f \= document.getElementById('seleniumform'); return !!f && Object.keys(f).some(k \=> k.startsWith('__reactProps'))  timeout=30s
 	# Enter details in the input form
 
 	# Name
@@ -64,3 +66,8 @@ Demonstration of Robot framework on Selenium Playground
 	# Zip Code
 	${address1}  Set Variable    css=#inputZip
 	Input text  ${address1}      94088
+
+	# Submit and check the message, which is hidden until the form is submitted
+	Click button  css=#seleniumform button[type='submit']
+	Wait Until Element Is Visible  css=.success-msg  timeout=20s
+	Element Should Contain  css=.success-msg  Thanks for contacting us

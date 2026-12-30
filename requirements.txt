@@ -1,4 +1,4 @@
-selenium>=4.27.0
-robotframework
-robotframework-seleniumlibrary
+selenium==4.27.0
+robotframework==7.3.2
+robotframework-seleniumlibrary==6.7.1
 poetry
