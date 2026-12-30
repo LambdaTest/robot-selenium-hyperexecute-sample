@@ -14,7 +14,7 @@ concurrency: 2
 
 env:
 #  PAT: ${{ .secrets.testKey }}
- TARGET_OS: MacOS Catalina
+ TARGET_OS: macOS Sonoma
 
 # Dependency caching for Windows
 cacheKey: 'mac-{{ checksum "requirements.txt" }}'
