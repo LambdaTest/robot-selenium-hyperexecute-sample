@@ -11,7 +11,7 @@ Test Teardown  Common.Close test browser
 
 Example of connecting to Lambdatest via Robot Framework 
 	[Timeout]   ${TIMEOUT}
-	Page should contain element  name:li1
+	Wait Until Page Contains Element  name:li1  timeout=30s
 	Page should contain element  name:li2
 
 	# The page is server-rendered: wait until React has hydrated, or typed text is lost
