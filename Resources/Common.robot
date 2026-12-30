@@ -23,7 +23,6 @@ Open test browser
     Open browser  https://www.testmuai.com/selenium-playground/todo-app/  browser=${browserName}
     ...  remote_url=${REMOTE_URL}
     ...  options=${options}
-    Set Selenium Implicit Wait    10 seconds
 
 Open test browser for Selenium Playground
     [Timeout]   ${TIMEOUT}
@@ -32,7 +31,6 @@ Open test browser for Selenium Playground
     Open browser  https://www.testmuai.com/selenium-playground/  browser=${browserName}
     ...  remote_url=${REMOTE_URL}
     ...  options=${options}
-    Set Selenium Implicit Wait    10 seconds    
 
 Close test browser
     Run keyword if  '${REMOTE_URL}' != ''
